@@ -1,0 +1,62 @@
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "version": 1,
+  "cli": {
+    "packageManager": "npm"
+  },
+  "newProjectRoot": "projects",
+  "projects": {
+    "testlibA": {
+      "projectType": "library",
+      "root": "projects/testlib-a",
+      "sourceRoot": "projects/testlib-a/src",
+      "prefix": "lib",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:ng-packagr",
+          "configurations": {
+            "production": {
+              "tsConfig": "projects/testlib-a/tsconfig.lib.prod.json"
+            },
+            "development": {
+              "tsConfig": "projects/testlib-a/tsconfig.lib.json"
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "test": {
+          "builder": "@angular/build:unit-test",
+          "options": {
+            "tsConfig": "projects/testlib-a/tsconfig.spec.json"
+          }
+        }
+      }
+    },
+    "testlibB": {
+      "projectType": "library",
+      "root": "projects/testlib-b",
+      "sourceRoot": "projects/testlib-b/src",
+      "prefix": "lib",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:ng-packagr",
+          "configurations": {
+            "production": {
+              "tsConfig": "projects/testlib-b/tsconfig.lib.prod.json"
+            },
+            "development": {
+              "tsConfig": "projects/testlib-b/tsconfig.lib.json"
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "test": {
+          "builder": "@angular/build:unit-test",
+          "options": {
+            "tsConfig": "projects/testlib-b/tsconfig.spec.json"
+          }
+        }
+      }
+    }
+  }
+}
